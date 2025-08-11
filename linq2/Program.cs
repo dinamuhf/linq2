@@ -22,7 +22,11 @@ namespace LINQ_Assignment
             Console.WriteLine("\n===== Aggregate Operators =====");
           AggregateOperators(products, customers, dictWords);
 
-            
+            Console.WriteLine("\n===== Set Operators =====");
+            SetOperators(products, customers);
+
+
+
         }
         #region 1
         static void ElementOperators(List<Product> products)
@@ -120,11 +124,43 @@ namespace LINQ_Assignment
                                                       .Select(g => new { g.Key, AvgPrice = g.Average(p => p.UnitPrice) });
                     foreach (var a in avgPricePerCategory)
                         Console.WriteLine($"{a.Key} => {a.AvgPrice}");
-                #endregion
+        }
+        #endregion
 
-              
+        #region 3
+        // ===== Set Operators =====
+        public static void SetOperators(List<Product> products, List<Customer> customers)
+            {
+                // 1. 
+                var uniqueCategories = products.Select(p => p.Category).Distinct();
+                Console.WriteLine("Category :");
+                foreach (var c in uniqueCategories)
+                    Console.WriteLine(c);
 
+                // 2. 
+                var productLetters = products.Select(p => p.ProductName[0]);
+                var customerLetters = customers.Select(c => c.CustomerName[0]);
+                var unionLetters = productLetters.Union(customerLetters);
+                Console.WriteLine($"first letter : {string.Join(", ", unionLetters)}");
+
+                // 3. 
+                var intersectLetters = productLetters.Intersect(customerLetters);
+                Console.WriteLine($"common first letter : {string.Join(", ", intersectLetters)}");
+
+                // 4. 
+                var exceptLetters = productLetters.Except(customerLetters);
+                Console.WriteLine($"first letters of product names : {string.Join(", ", exceptLetters)}");
+
+                // 5. 
+                var last3Chars = products.Select(p => p.ProductName[^3..])
+                                         .Concat(customers.Select(c => c.CustomerName[^3..]));
+                Console.WriteLine($"the last Three Characters : {string.Join(", ", last3Chars)}");
             }
-        }
+        #endregion
 
-        }
+
+
+    }
+}
+
+        
