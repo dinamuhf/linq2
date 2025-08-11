@@ -26,24 +26,26 @@ namespace LINQ_Assignment
         }
         #region 1
         static void ElementOperators(List<Product> products)
-            {
-                // 1. first Product out of Stock 
-                var outOfStock = products.FirstOrDefault(p => p.UnitsInStock == 0);
-                Console.WriteLine($"first Product out of Stock : {outOfStock?.ProductName}");
+        {
+            // 1. first Product out of Stock 
+            var outOfStock = products.FirstOrDefault(p => p.UnitsInStock == 0);
+            Console.WriteLine($"first Product out of Stock : {outOfStock?.ProductName}");
 
-                // 2. first product whose Price > 1000
-                var expensive = products.FirstOrDefault(p => p.UnitPrice > 1000);
-                Console.WriteLine($"first product whose Price > 1000: {expensive?.ProductName}");
+            // 2. first product whose Price > 1000
+            var expensive = products.FirstOrDefault(p => p.UnitPrice > 1000);
+            Console.WriteLine($"first product whose Price > 1000: {expensive?.ProductName}");
 
-                // 3. Retrieve the second number greater than 5 
-                int[] arr = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
-                var secondGreaterThan5 = arr.Where(n => n > 5).Skip(1).FirstOrDefault();
-                Console.WriteLine($" the second number greater than 5 : {secondGreaterThan5}");
+            // 3. Retrieve the second number greater than 5 
+            int[] arr = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            var secondGreaterThan5 = arr.Where(n => n > 5).Skip(1).FirstOrDefault();
+            Console.WriteLine($" the second number greater than 5 : {secondGreaterThan5}");
+        }
+
                 #endregion
 
                 #region 2
              
-                static void AggregateOperators(List<Product> products, List<Customer> customers, string[] dict)
+               public static void AggregateOperators(List<Product> products, List<Customer> customers, string[] dict)
                 {
                     int[] arr = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
 
@@ -118,12 +120,11 @@ namespace LINQ_Assignment
                                                       .Select(g => new { g.Key, AvgPrice = g.Average(p => p.UnitPrice) });
                     foreach (var a in avgPricePerCategory)
                         Console.WriteLine($"{a.Key} => {a.AvgPrice}");
-#endregion
-                }
-            }
+                #endregion
 
+              
+
+            }
         }
 
-       
-    }
-
+        }
