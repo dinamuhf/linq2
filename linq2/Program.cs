@@ -19,8 +19,13 @@ namespace LINQ_Assignment
             Console.WriteLine("===== Element Operators =====");
             ElementOperators(products);
 
-            #region 1
-            static void ElementOperators(List<Product> products)
+            Console.WriteLine("\n===== Aggregate Operators =====");
+          AggregateOperators(products, customers, dictWords);
+
+            
+        }
+        #region 1
+        static void ElementOperators(List<Product> products)
             {
                 // 1. first Product out of Stock 
                 var outOfStock = products.FirstOrDefault(p => p.UnitsInStock == 0);
@@ -35,8 +40,90 @@ namespace LINQ_Assignment
                 var secondGreaterThan5 = arr.Where(n => n > 5).Skip(1).FirstOrDefault();
                 Console.WriteLine($" the second number greater than 5 : {secondGreaterThan5}");
                 #endregion
+
+                #region 2
+             
+                static void AggregateOperators(List<Product> products, List<Customer> customers, string[] dict)
+                {
+                    int[] arr = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+
+                    // 1. the number of odd numbers in the array
+                    var oddCount = arr.Count(n => n % 2 != 0);
+                    Console.WriteLine($"odd numbers: {oddCount}");
+
+                    // 2. اReturn a list of customers and how many orders each has.
+                    var customerOrders = customers.Select(c => new { c.CustomerID, OrderCount = c.Orders.Count() });
+                    foreach (var co in customerOrders)
+                        Console.WriteLine($"{co.CustomerID} => {co.OrderCount} orders");
+
+                    // 3. Return a list of categories and how many products each has
+                    var categoryCount = products.GroupBy(p => p.Category)
+                                                .Select(g => new { Category = g.Key, Count = g.Count() });
+                    foreach (var cat in categoryCount)
+                        Console.WriteLine($"{cat.Category} => {cat.Count} products");
+
+                    // 4. Get the total of the numbers in an array.
+                    Console.WriteLine($"total of the numbers: {arr.Sum()}");
+
+                    // 5. the total number of characters of all words in dictionary
+                    Console.WriteLine($"total number of characters: {dict.Sum(w => w.Length)}");
+
+                    // 6. the shortest word 
+                    Console.WriteLine($"the shortest word : {dict.Min(w => w.Length)}");
+
+                    // 7. the longest word 
+                    Console.WriteLine($"the longest word : {dict.Max(w => w.Length)}");
+
+                    // 8. average length of the words 
+                    Console.WriteLine($"average length of the words : {dict.Average(w => w.Length)}");
+
+                    // 9. total units in stock for each product category
+                    var stockPerCategory = products.GroupBy(p => p.Category)
+                                                   .Select(g => new { g.Key, Stock = g.Sum(p => p.UnitsInStock) });
+                    foreach (var s in stockPerCategory)
+                        Console.WriteLine($"{s.Key} => {s.Stock} unit");
+
+                    // 10. the cheapest price 
+                    var minPricePerCategory = products.GroupBy(p => p.Category)
+                                                      .Select(g => new { g.Key, MinPrice = g.Min(p => p.UnitPrice) });
+                    foreach (var m in minPricePerCategory)
+                        Console.WriteLine($"{m.Key} => {m.MinPrice}");
+
+                    // 11. the cheapest price in each category 
+                    var cheapestProducts = products.GroupBy(p => p.Category)
+                                                   .SelectMany(g => {
+                                                       var minPrice = g.Min(p => p.UnitPrice);
+                                                       return g.Where(p => p.UnitPrice == minPrice);
+                                                   });
+                    foreach (var p in cheapestProducts)
+                        Console.WriteLine($"the cheapest price in each {p.Category} => {p.ProductName}");
+
+                    // 12. the most expensive price among each category's products.
+                    var maxPricePerCategory = products.GroupBy(p => p.Category)
+                                                      .Select(g => new { g.Key, MaxPrice = g.Max(p => p.UnitPrice) });
+                    foreach (var m in maxPricePerCategory)
+                        Console.WriteLine($"{m.Key} => {m.MaxPrice}");
+
+                    // 13. the products with the most expensive price in each category.
+                    var expensiveProducts = products.GroupBy(p => p.Category)
+                                                    .SelectMany(g => {
+                                                        var maxPrice = g.Max(p => p.UnitPrice);
+                                                        return g.Where(p => p.UnitPrice == maxPrice);
+                                                    });
+                    foreach (var p in expensiveProducts)
+                        Console.WriteLine($"the most expensive product {p.Category} => {p.ProductName}");
+
+                    // 14. Get the average price of each category's products.
+                    var avgPricePerCategory = products.GroupBy(p => p.Category)
+                                                      .Select(g => new { g.Key, AvgPrice = g.Average(p => p.UnitPrice) });
+                    foreach (var a in avgPricePerCategory)
+                        Console.WriteLine($"{a.Key} => {a.AvgPrice}");
+#endregion
+                }
             }
 
         }
+
+       
     }
-}
+
