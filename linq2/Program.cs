@@ -34,6 +34,10 @@ namespace LINQ_Assignment
 
             Console.WriteLine("\n===== Grouping Operators =====");
             GroupingOperators(dictWords);
+
+            Console.WriteLine("\n===== Transformation Operators =====");
+            TransformationOperators(products);
+
         }
         #region 1
         static void ElementOperators(List<Product> products)
@@ -246,6 +250,32 @@ namespace LINQ_Assignment
             }
 
         #endregion
+
+        #region 7
+        // ===== Transformation Operators =====
+        static void TransformationOperators(List<Product> products)
+        {
+            // 1. 
+            var productNames = products.Select(p => p.ProductName);
+            Console.WriteLine($"names of a list of products: {string.Join(", ", productNames)}");
+
+            // 2. 
+            string[] words = { "aPPLE", "BlUeBeRrY", "cHeRry" };
+            var cases = words.Select(w => new { Upper = w.ToUpper(), Lower = w.ToLower() });
+            foreach (var c in cases)
+                Console.WriteLine($"{c.Upper} / {c.Lower}");
+
+            // 3. 
+            var selectedProducts = products.Select(p => new { p.ProductName, Price = p.UnitPrice });
+            foreach (var p in selectedProducts.Take(5))
+                Console.WriteLine($"{p.ProductName} - {p.Price}");
+
+            // 4. 
+            int[] arr = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+            var matchesIndex = arr.Select((num, index) => num == index);
+            Console.WriteLine($"value of int in an array match their position in the array.: {string.Join(", ", matchesIndex)}");
+            #endregion
+        }
 
     }
 }
