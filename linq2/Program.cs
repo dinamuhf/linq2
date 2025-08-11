@@ -28,6 +28,8 @@ namespace LINQ_Assignment
             Console.WriteLine("\n===== Partitioning Operators =====");
             PartitioningOperators(customers);
 
+            Console.WriteLine("\n===== Quantifiers =====");
+            Quantifiers(products, dictWords);
         }
         #region 1
         static void ElementOperators(List<Product> products)
@@ -195,8 +197,30 @@ namespace LINQ_Assignment
 
         #endregion
 
+        #region 5
+        static void Quantifiers(List<Product> products, string[] dict)
+        {
+            // 1. 
+            bool hasEi = dict.Any(w => w.Contains("ei"));
+            Console.WriteLine($"contain the substring 'ei' 'ei'؟ {hasEi}");
 
-    }
+            // 2. 
+            var anyOutOfStock = products.GroupBy(p => p.Category)
+                                        .Where(g => g.Any(p => p.UnitsInStock == 0));
+            foreach (var g in anyOutOfStock)
+                Console.WriteLine($"categories that have at least one product that is out of stock.: {g.Key}");
+
+            // 3. 
+            var allInStock = products.GroupBy(p => p.Category)
+                                     .Where(g => g.All(p => p.UnitsInStock > 0));
+            foreach (var g in allInStock)
+                Console.WriteLine($"for categories that have all of their products in stock.: {g.Key}");
+
+            #endregion
+
+
+
+        }
 }
 
         
