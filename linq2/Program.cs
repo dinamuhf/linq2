@@ -5,6 +5,7 @@ using System.Xml.Linq;
 using System.IO;
 
 using ASSLINQ;
+using System.Security.Cryptography.X509Certificates;
 
 namespace LINQ_Assignment
 {
@@ -30,6 +31,9 @@ namespace LINQ_Assignment
 
             Console.WriteLine("\n===== Quantifiers =====");
             Quantifiers(products, dictWords);
+
+            Console.WriteLine("\n===== Grouping Operators =====");
+            GroupingOperators(dictWords);
         }
         #region 1
         static void ElementOperators(List<Product> products)
@@ -215,12 +219,35 @@ namespace LINQ_Assignment
                                      .Where(g => g.All(p => p.UnitsInStock > 0));
             foreach (var g in allInStock)
                 Console.WriteLine($"for categories that have all of their products in stock.: {g.Key}");
+        }
 
             #endregion
 
+            #region 6
+            // ===== Grouping Operators =====
+        public  static void GroupingOperators(string[] dict)
+            {
+                // 1. 
+                List<int> numbers = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+                var groupByRemainder = numbers.GroupBy(n => n % 5);
+                foreach (var g in groupByRemainder)
+                    Console.WriteLine($" {g.Key}: {string.Join(", ", g)}");
 
+                // 2. 
+                var groupByFirstLetter = dict.GroupBy(w => w[0]);
+                foreach (var g in groupByFirstLetter)
+                    Console.WriteLine($"{g.Key}: {string.Join(", ", g.Take(5))}...");
 
-        }
+                // 3. 
+                string[] arr = { "from", "salt", "earn", "last", "near", "form" };
+                var groupBySameChars = arr.GroupBy(w => String.Concat(w.OrderBy(c => c)));
+                foreach (var g in groupBySameChars)
+                    Console.WriteLine($"{g.Key}: {string.Join(", ", g)}");
+            }
+
+        #endregion
+
+    }
 }
 
         
