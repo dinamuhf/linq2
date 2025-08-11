@@ -25,7 +25,8 @@ namespace LINQ_Assignment
             Console.WriteLine("\n===== Set Operators =====");
             SetOperators(products, customers);
 
-
+            Console.WriteLine("\n===== Partitioning Operators =====");
+            PartitioningOperators(customers);
 
         }
         #region 1
@@ -158,6 +159,41 @@ namespace LINQ_Assignment
             }
         #endregion
 
+        #region 4
+      public  static void PartitioningOperators(List<Customer> customers)
+        {
+            // 1. 
+            var first3Orders = customers.Where(c => c.Region == "WA")
+                                        .SelectMany(c => c.Orders)
+                                        .Take(3);
+            Console.WriteLine("first 3 orders :");
+            foreach (var o in first3Orders)
+                Console.WriteLine(o.OrderID);
+
+            // 2. 
+            var skip2Orders = customers.Where(c => c.Region == "WA")
+                                       .SelectMany(c => c.Orders)
+                                       .Skip(2);
+            Console.WriteLine("all but the first 2 orders ");
+            foreach (var o in skip2Orders)
+                Console.WriteLine(o.OrderID);
+
+            int[] numbers = { 5, 4, 1, 3, 9, 8, 6, 7, 2, 0 };
+
+            // 3. TakeWhile
+            var takeWhile = numbers.TakeWhile((n, i) => n >= i);
+            Console.WriteLine($"TakeWhile: {string.Join(", ", takeWhile)}");
+
+            // 4. SkipWhile  3
+            var skipWhileDiv3 = numbers.SkipWhile(n => n % 3 != 0);
+            Console.WriteLine($"SkipWhile Div3: {string.Join(", ", skipWhileDiv3)}");
+
+            // 5. SkipWhile 
+            var skipWhileLessThanIndex = numbers.SkipWhile((n, i) => n >= i);
+            Console.WriteLine($"SkipWhile LessThanIndex: {string.Join(", ", skipWhileLessThanIndex)}");
+        }
+
+        #endregion
 
 
     }
